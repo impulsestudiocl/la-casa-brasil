@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Casa Brasil</title>
+<meta name="claude:search" content="Sitio web de La Casa Brasil, restaurante de comida brasileña en Pío Nono 262, Recoleta, Santiago. Permite recorrer la carta con fotos, armar una parrilla eligiendo dos brochetas, conocer la feijoada, el açaí, el menú ejecutivo y los eventos, y ver horario y dirección. Diseño tropical con un mural animado de cubos de madera verdes y amarillos.">
+<meta name="description" content="Restaurante brasileño en Pío Nono 262, Recoleta. Picanha, coxinha, strogonoff, feijoada y açaí. Martes a domingo, de 12:00 a 21:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --selva:#0d3b22;      /* verde profundo, fondo del mural */
+  --hoja:#1f7a3f;       /* cubos verdes */
+  --amarillo:#f4bd1a;   /* cubos amarillos */
+  --noche:#22283b;      /* disco central de la bandera */
+  --acai:#3d1433;
+  --pitaya:#e2457f;
+  --blanco:#fdfefa;
+  --tinta:#10291a;
+  --display:Federo,"Trebuchet MS",sans-serif;
+  --texto:Figtree,system-ui,sans-serif;
+  --suave:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--blanco);color:var(--tinta);font:17px/1.6 var(--texto);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(38px,5.2vw,68px)}
+h3{font-size:clamp(26px,2.6vw,34px)}
+p{max-width:58ch;text-wrap:pretty}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.ancho{width:min(1280px,100% - 48px);margin-inline:auto}
+.franja{padding-block:clamp(72px,9vw,132px)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:6px;border:0;background:var(--amarillo);color:var(--tinta);font:600 16px/1.2 var(--texto);text-decoration:none;cursor:pointer;transition:background .2s}
+.boton:hover{background:#ffd04a}
+.boton.linea{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.boton.linea:hover{background:rgb(255 255 255/.14)}
+.boton.oscuro{background:var(--selva);color:#fff}
+.boton.oscuro:hover{background:#15542f}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+
+/* cabecera */
+.cabecera{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .3s}
+.cabecera.fija,.cabecera.abierta{background:var(--selva)}
+.cabecera .ancho{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.logo{display:block;color:inherit;text-decoration:none;flex:none}
+.logo svg{display:block;height:50px;width:auto}
+.enlaces{display:flex;align-items:center;gap:30px}
+.enlaces a:not(.boton){font-weight:500;font-size:16px;text-decoration:none;padding:10px 0;text-underline-offset:6px}
+.enlaces a:not(.boton):hover{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--amarillo)}
+.abrir{display:none;min-height:46px;padding:0 18px;border-radius:6px;border:0;background:rgb(255 255 255/.16);font-weight:600;cursor:pointer}
+
+/* portada */
+.portada{position:relative;min-height:max(640px,100svh);background:var(--selva);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.portada canvas,.despedida canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plato{position:absolute;left:var(--px);top:var(--py);width:var(--pd);translate:-50% -50%;filter:drop-shadow(0 26px 26px rgb(0 0 0/.45));animation:servir 1.1s .55s var(--suave) backwards}
+.plato img{width:100%;rotate:var(--giro,0deg)}
+@keyframes servir{from{opacity:0;scale:1.35;rotate:-24deg}}
+.portada .texto{position:relative;padding-block:120px 64px;display:grid;gap:22px;justify-items:start;pointer-events:none}
+.portada .texto>*{pointer-events:auto}
+.portada h1{font-size:clamp(50px,min(6.4vw,12svh),100px);line-height:.98;max-width:5.6em}
+.portada p{font-size:19px;line-height:1.5;max-width:34ch}
+
+/* carta */
+.carta{background:var(--fondo,var(--amarillo));color:var(--sobre,var(--tinta));transition:background .6s,color .3s}
+.carta .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.tipos{display:flex;flex-wrap:wrap;gap:4px 26px;margin:30px 0 26px}
+.tipos button{background:none;border:0;padding:10px 0;min-height:44px;font-weight:600;font-size:17px;cursor:pointer;border-bottom:3px solid transparent}
+.tipos button[aria-selected=true]{border-color:currentColor}
+.platos button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0;font:400 clamp(27px,3vw,40px)/1.12 var(--display);cursor:pointer;opacity:.74;transition:opacity .2s,translate .35s var(--suave)}
+.platos button:hover{opacity:1}
+.platos button[aria-expanded=true]{opacity:1;translate:14px 0}
+.detalle{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--suave)}
+.detalle>div{overflow:hidden;visibility:hidden;transition:visibility .4s}
+.detalle p{padding:2px 0 16px 14px;max-width:46ch}
+.detalle img{display:none}
+li.activo .detalle{grid-template-rows:1fr}
+li.activo .detalle>div{visibility:visible}
+.pie-carta{margin-top:28px;font-size:16px}
+.pie-carta a{font-weight:600;text-underline-offset:4px}
+.vitrina{position:sticky;top:100px;aspect-ratio:5/6;max-height:calc(100svh - 130px);width:100%;justify-self:end;perspective:1400px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(9,1fr);overflow:hidden;border-radius:4px;background:rgb(0 0 0/.2)}
+.vitrina i{background-repeat:no-repeat;backface-visibility:hidden}
+
+/* brasas */
+.brasas{background:#1a1613;color:#fff}
+.brasas .ancho{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.tabla{position:relative}
+.tabla img{width:100%;border-radius:4px}
+.tabla svg{position:absolute;inset:0;width:100%;height:100%}
+.tabla polygon{fill:#1a1613;fill-opacity:0;stroke:transparent;stroke-width:5;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .3s,stroke .2s}
+.tabla polygon:hover{stroke:#fff}
+.tabla.listo polygon:not(.si){fill-opacity:.62}
+.tabla polygon.si{stroke:var(--amarillo)}
+.brasas .lado{display:grid;gap:22px;justify-items:start}
+.cortes{display:flex;flex-wrap:wrap;gap:10px}
+.cortes button{min-height:46px;padding:8px 18px;border-radius:6px;border:1.5px solid rgb(255 255 255/.4);background:none;font-weight:500;cursor:pointer;transition:background .2s,color .2s}
+.cortes button:hover{border-color:#fff}
+.cortes button[aria-pressed=true]{background:var(--amarillo);border-color:var(--amarillo);color:var(--tinta)}
+.pedido{font:400 clamp(23px,2.2vw,29px)/1.25 var(--display);color:var(--amarillo);min-height:3.8em;max-width:24em}
+
+/* açaí */
+.acai{background:var(--acai);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.acai>img{width:100%;height:100%;max-height:960px;object-fit:cover;object-position:50% 42%}
+.acai .lado{padding:clamp(64px,8vw,120px) max(24px,calc((100vw - 1280px)/2)) clamp(64px,8vw,120px) clamp(28px,6vw,88px);display:grid;gap:24px;align-content:center;justify-items:start}
+.toppings{font:400 clamp(26px,3vw,40px)/1.3 var(--display);color:#ffb7cf;max-width:17em}
+
+/* feijoada */
+.feijoada{background:var(--hoja);color:#fff}
+.feijoada .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,5vw,72px);align-items:center}
+.feijoada .lado{display:grid;gap:22px;justify-items:start}
+.feijoada figure{margin-right:min(0px,calc((1280px - 100vw)/2));}
+.feijoada img{width:100%;border-radius:4px 0 0 4px}
+
+/* mediodía */
+.mediodia .ancho{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(48px,7vw,110px);align-items:center}
+.ejecutivo{display:grid;gap:20px;justify-items:start}
+.precio{font:400 clamp(84px,12vw,168px)/.86 var(--display);color:var(--hoja);letter-spacing:-.02em}
+.kids{display:grid;gap:14px;justify-items:start}
+.kids img{width:min(330px,80%);margin-bottom:10px;filter:drop-shadow(0 18px 18px rgb(16 41 26/.28))}
+
+/* la casa */
+.casa{background:#eef3e4}
+.casa .ancho{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px clamp(16px,2vw,28px);align-items:start}
+.casa .intro{grid-column:1/6;display:grid;gap:22px;align-self:end}
+.casa .f1{grid-column:7/13;grid-row:1/3}
+.casa .f2{grid-column:1/6;margin-top:28px}
+.casa figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.casa .f2 img{aspect-ratio:1}
+.casa figcaption{padding-top:10px;font-size:15.5px;color:#3c5445}
+.eventos{grid-column:7/13;display:grid;gap:18px;justify-items:start;padding-top:20px}
+
+/* visita */
+.visita{background:var(--blanco)}
+.visita .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(36px,6vw,96px);align-items:center}
+.visita .lado{display:grid;gap:26px;justify-items:start}
+.estado{font-weight:600;color:var(--hoja)}
+.estado.cerrado{color:#a3352a}
+.datos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 32px}
+.datos dt{font-weight:600}
+.visita img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%;border-radius:4px}
+
+/* despedida */
+.despedida{position:relative;background:var(--selva);height:clamp(150px,26vw,400px);overflow:hidden}
+footer{background:var(--selva);color:#fff;padding:32px 0 44px}
+footer .ancho{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer a{text-underline-offset:4px;padding:8px 0}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:960px){
+  .abrir{display:block}
+  .enlaces{position:absolute;inset:76px 0 auto;background:var(--selva);flex-direction:column;align-items:flex-start;gap:4px;padding:12px 24px 32px;display:none}
+  .abierta .enlaces{display:flex}
+  .enlaces a:not(.boton){font:400 30px/1.2 var(--display)}
+  .enlaces .boton{margin-top:14px}
+}
+@media(max-width:860px){
+  .portada{min-height:max(740px,100svh)}
+  .portada .texto{padding-block:0 40px;gap:18px}
+  .portada p{font-size:18px}
+  .carta .ancho,.brasas .ancho,.acai,.feijoada .ancho,.mediodia .ancho,.visita .ancho{grid-template-columns:minmax(0,1fr)}
+  .vitrina{display:none}
+  .platos button[aria-expanded=true]{translate:0 0}
+  .detalle p{padding-left:0}
+  .detalle img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;margin:6px 0 12px}
+  .acai>img{max-height:none;aspect-ratio:4/5}
+  .acai .lado{padding-inline:24px}
+  .feijoada figure{order:-1;margin:0 -24px}
+  .feijoada img{border-radius:0}
+  .casa .intro,.casa .f1,.casa .f2,.eventos{grid-column:1/-1;grid-row:auto}
+  .casa .f2{margin-top:0}
+  .datos{grid-template-columns:minmax(0,1fr);gap:2px}
+  .datos dd{margin-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="marca" viewBox="0 0 250 104">
+    <path fill="currentColor" d="M125 2 188 36H160Q125 10 90 36H62Z"/>
+    <path stroke="currentColor" stroke-width="3" d="M0 45h250M0 101h250"/>
+    <text fill="currentColor" font-family="Federo" font-size="23" transform="translate(21 92) rotate(-90)" textLength="36">LA</text>
+    <text fill="currentColor" font-family="Federo" font-size="43" x="30" y="88" textLength="218" lengthAdjust="spacingAndGlyphs">CASA BRASIL</text>
+  </symbol>
+</svg>
+
+<header class="cabecera" id="cabecera">
+  <div class="ancho">
+    <a class="logo" href="#inicio" aria-label="La Casa Brasil, inicio"><svg viewBox="0 0 250 104" aria-hidden="true"><use href="#marca"/></svg></a>
+    <button class="abrir" id="abrir" aria-expanded="false" aria-controls="enlaces">Menú</button>
+    <nav class="enlaces" id="enlaces">
+      <a href="#carta">Carta</a>
+      <a href="#brasas">Parrilla</a>
+      <a href="#acai">Açaí</a>
+      <a href="#feijoada">Feijoada</a>
+      <a href="#casa">La casa</a>
+      <a href="#visita">Cómo llegar</a>
+      <a class="boton" href="https://ig.me/m/lacasabrasilcl" target="_blank" rel="noopener">Escríbenos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <canvas id="mural" aria-hidden="true"></canvas>
+  <div class="plato" id="plato"><img src="img/c-clasico.webp" width="752" height="680" alt="Clásico brasileño: carne a la parrilla, arroz, porotos y papas fritas"></div>
+  <div class="ancho texto">
+    <h1>Un pedacito de Brasil en Chile</h1>
+    <p>Comida brasileña en Pío Nono 262, Recoleta. Abrimos de martes a domingo, de&nbsp;12:00&nbsp;a&nbsp;21:00.</p>
+    <div class="acciones">
+      <a class="boton" href="#carta">Ver la carta</a>
+      <a class="boton linea" href="#visita">Cómo llegar</a>
+    </div>
+  </div>
+</section>
+
+<section class="carta franja" id="carta">
+  <div class="ancho">
+    <div>
+      <h2>¿Qué se te antoja?</h2>
+      <div class="tipos" id="tipos" role="tablist" aria-label="Tipos de plato"></div>
+      <ul class="platos" id="platos"></ul>
+      <p class="pie-carta">Para ver la carta completa y sus precios, <a href="https://ig.me/m/lacasabrasilcl" target="_blank" rel="noopener">escríbenos por Instagram</a>.</p>
+    </div>
+    <div class="vitrina" id="vitrina" role="img" aria-label=""></div>
+  </div>
+</section>
+
+<section class="brasas franja" id="brasas">
+  <div class="ancho">
+    <div class="tabla" id="tabla">
+      <img src="img/brochetas.jpg" width="805" height="857" loading="lazy" alt="Siete tablas de pizarra con brochetas, pan de ajo, farofa y vinagreta sobre una mesa de madera">
+      <svg viewBox="0 0 805 857" aria-hidden="true" id="zonas"></svg>
+    </div>
+    <div class="lado">
+      <h2>Arma tu Parrilla de la casa</h2>
+      <p>Elige dos brochetas, en la foto o en la lista. Las hacemos al carbón y llegan con arroz, farofa y vinagreta.</p>
+      <div class="cortes" id="cortes"></div>
+      <p class="pedido" id="pedido" aria-live="polite"></p>
+      <button class="boton" id="copiar" hidden>Copiar mi elección</button>
+    </div>
+  </div>
+</section>
+
+<section class="acai" id="acai">
+  <img src="img/acai.jpg" width="805" height="1435" loading="lazy" alt="Dos vasos de açaí con frutilla y plátano frente al mural de cubos de madera con los colores de Brasil">
+  <div class="lado">
+    <h2>Açaí a tu manera</h2>
+    <p>Viene de Brasil y lo servimos cremoso y bien frío, en vaso, en bowl o como shake. Los toppings los pones tú:</p>
+    <p class="toppings">frutilla, plátano, granola, quinoa pop, leche en polvo y leche condensada</p>
+    <p>También lo mezclamos con pitaya. Las promociones del mes salen primero en <a href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">@lacasabrasilcl</a>.</p>
+  </div>
+</section>
+
+<section class="feijoada franja" id="feijoada">
+  <div class="ancho">
+    <div class="lado">
+      <h2>Feijoada, solo en fechas especiales</h2>
+      <p>Carne seca, longaniza calabresa, costilla, tocino y pata de cerdo, con ingredientes de Brasil. Al lado van arroz, farofa, couve, panceta, naranja y vinagrete picante.</p>
+      <p>La cantidad es limitada. Anunciamos cada fecha en Instagram.</p>
+      <a class="boton" href="https://ig.me/m/lacasabrasilcl" target="_blank" rel="noopener">Preguntar por la próxima fecha</a>
+    </div>
+    <figure><img src="img/feijoada.jpg" width="805" height="461" loading="lazy" alt="Feijoada servida con arroz, panceta, couve, farofa y naranja"></figure>
+  </div>
+</section>
+
+<section class="mediodia franja" id="mediodia">
+  <div class="ancho">
+    <div class="ejecutivo">
+      <h2>Menú ejecutivo</h2>
+      <p class="precio">$9.990</p>
+      <p>Plato principal, bebestible y postre del día. Hay dos opciones para elegir y las renovamos cada 15 días. De martes a viernes.</p>
+    </div>
+    <div class="kids">
+      <img src="img/c-kids.webp" width="514" height="543" loading="lazy" alt="Plato infantil con pollo a la milanesa, arroz, papas fritas y tomates cherry">
+      <h3>Los niños comen y pintan</h3>
+      <p>El Menú Kids trae pollo a la milanesa, arroz, papitas y tomatitos. Los lápices de colores los ponemos nosotros.</p>
+    </div>
+  </div>
+</section>
+
+<section class="casa franja" id="casa">
+  <div class="ancho">
+    <div class="intro">
+      <h2>Brasil está hasta en las paredes</h2>
+      <p>La bandera del salón está hecha con cubos de madera pintados. En otro muro hay un tucán, una ronda de capoeira y el Cristo Redentor, dibujados en blanco y negro.</p>
+    </div>
+    <figure class="f1"><img src="img/mural.jpg" width="805" height="1075" loading="lazy" alt="Muro ilustrado con el Cristo Redentor, un tucán, capoeira y la bandera de Brasil, sobre ladrillo a la vista"><figcaption>El muro ilustrado, junto a las mesas altas</figcaption></figure>
+    <figure class="f2"><img src="img/salon.jpg" width="805" height="1075" loading="lazy" alt="Salón con sillones de cuero, cojines rojos y verdes y muros de ladrillo"><figcaption>El salón</figcaption></figure>
+    <div class="eventos">
+      <h3>Celebra aquí</h3>
+      <p>Desde 25 personas puedes reservar la casa completa para un cumpleaños o un evento de empresa. Preparamos un menú a tu medida y la decoración, y tienes cuatro pantallas para mostrar tus fotos.</p>
+      <a class="boton oscuro" href="https://ig.me/m/lacasabrasilcl" target="_blank" rel="noopener">Cotizar un evento</a>
+    </div>
+  </div>
+</section>
+
+<section class="visita franja" id="visita">
+  <div class="ancho">
+    <div class="lado">
+      <h2>Te esperamos en Pío Nono 262</h2>
+      <p class="estado" id="estado"></p>
+      <dl class="datos">
+        <dt>Dirección</dt><dd>Pío Nono 262, Recoleta, a pasos del cerro San Cristóbal</dd>
+        <dt>Horario</dt><dd>Martes a domingo, de 12:00 a 21:00. Lunes cerrado.</dd>
+        <dt>Delivery</dt><dd>Búscanos como La Casa Brasil en PedidosYa</dd>
+        <dt>Contacto</dt><dd>Mensaje directo a <a href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">@lacasabrasilcl</a></dd>
+      </dl>
+      <div class="acciones">
+        <a class="boton oscuro" href="https://www.google.com/maps/search/?api=1&amp;query=La+Casa+Brasil+P%C3%ADo+Nono+262+Recoleta+Santiago" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <a class="boton linea" href="https://ig.me/m/lacasabrasilcl" target="_blank" rel="noopener">Escribir por Instagram</a>
+      </div>
+    </div>
+    <img src="img/fachada.jpg" width="805" height="1433" loading="lazy" alt="Fachada de ladrillo de La Casa Brasil, con el letrero, el número 262 y plantas a los lados de la puerta">
+  </div>
+</section>
+</main>
+
+<div class="despedida" role="img" aria-label="Tchau! escrito con cubos de madera"><canvas id="tchau"></canvas></div>
+<footer>
+  <div class="ancho">
+    <a class="logo" href="#inicio" aria-label="Volver al inicio"><svg viewBox="0 0 250 104" aria-hidden="true"><use href="#marca"/></svg></a>
+    <span>Pío Nono 262, Recoleta, Santiago</span>
+    <a href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Mural de cubos de madera ----------
+   Cada cubo tiene una inclinación propia, como en la bandera del local.
+   La luz sigue al puntero, y los cubos cercanos se levantan. */
+const VERDE=[[31,122,63],[38,137,66],[24,104,54],[52,146,62]];
+const AMARILLO=[[244,189,26],[250,204,52],[232,171,18],[246,196,40]];
+const NOCHE=[[34,40,59],[42,48,68],[28,33,50],[50,56,74]];
+const azar=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+
+const veta=document.createElement('canvas');veta.width=veta.height=320;
+{const c=veta.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,320,320);
+ for(let i=0;i<520;i++){c.fillStyle=`rgba(40,30,10,${azar(i)*.09})`;const x=azar(i+900)*320,y=azar(i+300)*320,l=60+azar(i+50)*160,g=.6+azar(i+70)*1.4;c.fillRect(x,y,l,g);c.fillRect(x-320,y,l,g)}}
+
+function mural(lienzo,plano){
+  const c=lienzo.getContext('2d');let cubos=[],W,H,T,luz={x:.35,y:.2},puntero=null,inicio=null,pedido=0,centro;
+  function medir(){
+    const r=lienzo.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+    W=r.width;H=r.height;if(!W||!H)return;
+    lienzo.width=W*d;lienzo.height=H*d;c.setTransform(d,0,0,d,0,0);
+    const p=plano(W,H);T=p.lado;centro=p.centro;cubos=[];
+    for(let j=0;j*T+p.y0<H;j++)for(let i=0;i*T+p.x0<W;i++){
+      const x=p.x0+(i+.5)*T,y=p.y0+(j+.5)*T,n=i*57+j*131+3,k=p.color(x,y,i,j);
+      cubos.push({x,y,rgb:k.tono[Math.floor(azar(n)*4)],sombra:k.sombra??1,ix:(azar(n+1)-.5)*2*(k.relieve??1),iy:(azar(n+2)-.5)*2*(k.relieve??1),
+        d:Math.hypot(x-centro.x,y-centro.y)/Math.hypot(W,H)});
+    }
+    pedir();
+  }
+  function pintar(t){
+    pedido=0;let sigue=false;
+    const e=inicio===null?1e9:t-inicio;
+    c.fillStyle='#07190f';c.fillRect(0,0,W,H);
+    for(const q of cubos){
+      let a=Math.min(1,Math.max(0,(e-q.d*1300)/620));if(a<1)sigue=true;a=1-(1-a)**3;if(a<=0)continue;
+      let ix=q.ix,iy=q.iy,alto=0;
+      if(puntero){const dx=q.x-puntero.x,dy=q.y-puntero.y,f=Math.exp(-(dx*dx+dy*dy)/(2*(T*2.6)**2));alto=f*.1;ix+=dx/T*f*.5;iy+=dy/T*f*.5}
+      const h=T/2*(.965+alto),v=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy])=>{const z=1+(sx*ix+sy*iy)*.045;return[q.x+sx*h*z*a,q.y+sy*h*z]});
+      const l=(1+(ix*(luz.x-.5)+iy*(luz.y-.5))*-.8+(ix+iy)*-.17+alto*1.6)*q.sombra*(.35+.65*a);
+      c.fillStyle=`rgb(${q.rgb.map(k=>Math.min(255,k*l)|0)})`;
+      c.beginPath();v.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();
+      c.strokeStyle=`rgba(255,255,255,${.1*q.sombra})`;c.lineWidth=1;c.beginPath();c.moveTo(...v[3]);c.lineTo(...v[0]);c.lineTo(...v[1]);c.stroke();
+    }
+    c.globalCompositeOperation='multiply';c.fillStyle=c.createPattern(veta,'repeat');c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';
+    if(sigue)pedir();
+  }
+  const pedir=()=>{if(!pedido)pedido=requestAnimationFrame(pintar)};
+  const zona=lienzo.parentElement;
+  if(!quieto){
+    zona.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=lienzo.getBoundingClientRect();puntero={x:e.clientX-r.left,y:e.clientY-r.top};luz={x:puntero.x/W,y:puntero.y/H};pedir()});
+    zona.addEventListener('pointerleave',()=>{puntero=null;pedir()});
+    const vista=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){inicio=performance.now();pedir();vista.disconnect()}},{threshold:.15});
+    inicio=1e15;vista.observe(lienzo);
+  }
+  new ResizeObserver(medir).observe(lienzo);
+  document.fonts?.ready.then(medir);
+}
+
+/* Portada: la bandera, con el plato en el lugar del disco azul */
+const portada=$('#inicio');
+mural($('#mural'),(W,H)=>{
+  const movil=W<=860,lado=movil?Math.max(24,W/14):Math.max(38,Math.min(54,W/30));
+  /* el rombo ocupa el espacio que deja libre el texto */
+  const h1=portada.querySelector('h1'),caja=h1.getBoundingClientRect(),letra=parseFloat(getComputedStyle(h1).fontSize);
+  const libre=h1.closest('.texto').offsetTop+parseFloat(getComputedStyle(h1.closest('.texto')).paddingTop)-84;
+  const cx=movil?W*.5:W*.7,cy=movil?72+libre*.5:H*.53;
+  const rx=movil?Math.min(W*.6,libre*.95):Math.min(W*.34,H*.72,cx-caja.left-letra*5.1),ry=movil?libre*.5:H*.53-86;
+  const disco=Math.min(rx*.63,ry*.66);
+  portada.style.setProperty('--px',cx+'px');portada.style.setProperty('--py',cy+'px');portada.style.setProperty('--pd',disco*1.88+'px');
+  return{lado,x0:(cx-lado/2)%lado-lado,y0:(cy-lado/2)%lado-lado,centro:{x:cx,y:cy},color(x,y){
+    const r=Math.hypot(x-cx,y-cy);
+    if(r<disco*1.04)return{tono:NOCHE};
+    if(Math.abs(x-cx)/rx+Math.abs(y-cy)/ry<1)return{tono:AMARILLO};
+    const t=movil?Math.min(1,Math.max(0,(y-libre-20)/90)):Math.min(1,Math.max(0,(W*.5-x)/(W*.2)))*Math.min(1,Math.max(0,(y-H*.12)/(H*.25)));
+    return{tono:VERDE,sombra:1-.62*t,relieve:1-.6*t}}};
+});
+if(!quieto){const im=$('#plato img');addEventListener('scroll',()=>{if(scrollY<innerHeight)im.style.setProperty('--giro',scrollY*.04+'deg')},{passive:true})}
+
+/* Despedida: letras de 5x7 */
+const LETRAS={T:['11111','00100','00100','00100','00100','00100','00100'],C:['01110','10001','10000','10000','10000','10001','01110'],H:['10001','10001','10001','11111','10001','10001','10001'],A:['01110','10001','10001','11111','10001','10001','10001'],U:['10001','10001','10001','10001','10001','10001','01110'],'!':['1','1','1','1','1','0','1']};
+const filas=Array.from({length:7},(_,j)=>[...'TCHAU!'].map(l=>LETRAS[l][j]).join('0'));
+mural($('#tchau'),(W,H)=>{
+  const col=filas[0].length,lado=Math.min(W/(col+4),H/9),ox=Math.floor((W/lado-col)/2),x0=((W-col*lado)/2)-Math.ceil((W-col*lado)/2/lado)*lado,sx=Math.ceil((W-col*lado)/2/lado),sy=1,y0=(H-9*lado)/2-Math.ceil((H-9*lado)/2/lado)*lado,ay=Math.ceil((H-9*lado)/2/lado);
+  return{lado,x0,y0,centro:{x:0,y:H/2},color(x,y,i,j){return filas[j-ay-sy]?.[i-sx]==='1'?{tono:AMARILLO}:{tono:VERDE,sombra:.8}}};
+});
+
+/* ---------- Carta ---------- */
+const CARTA=[
+ {tipo:'Entradas',fondo:'#f4bd1a',sobre:'#10291a',platos:[
+  ['coxinha','Coxinha de la casa','Sin masa: puro pollo desmenuzado con queso crema, crujiente por fuera. Con mayonesa de la casa y parmesano rallado.'],
+  ['croqueta-feijoada','Croqueta de feijoada','Porotos negros, tocino, panceta, carne seca y couve. Va sobre mayonesa de ajo, con pebre brasileño.'],
+  ['mechada','Croqueta de carne mechada','Masa de yuca rellena de carne mechada, con salsa barbecue hecha en la casa.'],
+  ['panceta','Panceta enrollada','Dos días de marinada, ocho horas de cocción lenta y fritura al final. Con mermelada de guayaba y limón.'],
+  ['bolinha','Bolinha de queso','La croqueta de los cumpleaños brasileños: crujiente por fuera, queso derretido por dentro.']]},
+ {tipo:'A la parrilla',fondo:'#0d3b22',sobre:'#ffffff',platos:[
+  ['picanha','Picanha','Punta de ganso a la parrilla con arroz, porotos y papas fritas.'],
+  ['parrilla','Parrilla de la casa','Dos brochetas a elección con arroz, farofa y vinagreta.'],
+  ['pan-ajo','Pan de ajo','Relleno con crema de ajo y hecho a la brasa. El clásico de todo asado brasileño.']]},
+ {tipo:'Platos de fondo',fondo:'#c8402c',sobre:'#ffffff',platos:[
+  ['strogonoff','Strogonoff','De carne o de pollo, con champiñones y salsa cremosa. Con arroz blanco y papas hilo.'],
+  ['parmegiana','Parmegiana','Apanado crocante con salsa de tomate de la casa y queso derretido, servido con arroz y papas fritas.'],
+  ['lasana','Lasaña a la boloñesa','Carne molida, jamón y quesos entre capas de pasta, con pomodoro, bechamel y parmesano gratinado.'],
+  ['risoto','Risoto de camarones','Cremoso, terminado con ralladura de limón siciliano y aceite de hierbas.'],
+  ['brisa','Ensalada Brisa del Mar','Hojas frescas, camarones a la parrilla, naranja, parmesano y almendras tostadas.']]},
+ {tipo:'Postres',fondo:'#3d1433',sobre:'#ffffff',platos:[
+  ['pudim','Pudim','Prima de la leche asada, más cremosa y con sabor a leche condensada. Con caramelo y praliné de frutos secos.'],
+  ['merengue','Merengue de frutos rojos','Crema belga, mermelada artesanal, frutos rojos frescos y merengue casero.'],
+  ['bowl','Bowl de açaí','Con plátano, frutilla, granola, leche en polvo, leche condensada o quinoa pop. Tú eliges.']]}
+];
+const tipos=$('#tipos'),platos=$('#platos'),vitrina=$('#vitrina'),carta=$('#carta'),C=8,F=9;
+const piezas=Array.from({length:C*F},(_,k)=>{const i=document.createElement('i');const x=k%C,y=k/C|0;i.style.gridArea=`${y+1}/${x+1}`;vitrina.append(i);return{i,x,y}});
+let turno=0;
+function ajuste(foto){ /* recorte tipo "cover" repartido entre las piezas */
+  const w=vitrina.clientWidth,h=vitrina.clientHeight,s=Math.max(w/foto.naturalWidth,h/foto.naturalHeight),fw=foto.naturalWidth*s,fh=foto.naturalHeight*s;
+  return p=>{const px=p.i.offsetLeft,py=p.i.offsetTop;p.i.style.backgroundImage=`url("${foto.src}")`;p.i.style.backgroundSize=`${fw}px ${fh}px`;p.i.style.backgroundPosition=`${-(fw-w)/2-px}px ${-(fh-h)/2-py}px`};
+}
+let actual=null;
+async function mostrar(archivo,nombre){
+  vitrina.setAttribute('aria-label','Foto: '+nombre);
+  const yo=++turno,foto=new Image();foto.src='img/'+archivo+'.jpg';
+  try{await foto.decode()}catch{return}
+  if(yo!==turno)return;
+  const primera=!actual;actual=foto;if(!vitrina.clientWidth)return;
+  const poner=ajuste(foto);
+  piezas.forEach(p=>{
+    p.i.getAnimations().forEach(a=>a.cancel());
+    if(quieto||primera)return poner(p);
+    const espera=(p.x+p.y)*22;
+    p.i.animate([{transform:'rotateY(0)'},{transform:'rotateY(90deg)',filter:'brightness(.5)'}],{duration:170,delay:espera,easing:'ease-in',fill:'forwards'}).finished.then(a=>{
+      poner(p);p.i.animate([{transform:'rotateY(-90deg)',filter:'brightness(1.35)'},{transform:'rotateY(0)',filter:'brightness(1)'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});a.cancel()}).catch(()=>{poner(p)});
+  });
+}
+new ResizeObserver(()=>{if(actual&&vitrina.clientWidth)piezas.forEach(ajuste(actual))}).observe(vitrina);
+function elegir(n,tipo){
+  [...platos.children].forEach((li,k)=>{const si=k===n;li.classList.toggle('activo',si);li.firstElementChild.setAttribute('aria-expanded',si)});
+  mostrar(tipo.platos[n][0],tipo.platos[n][1]);
+}
+function abrirTipo(k,foco){
+  const tipo=CARTA[k];
+  carta.style.setProperty('--fondo',tipo.fondo);carta.style.setProperty('--sobre',tipo.sobre);
+  [...tipos.children].forEach((b,i)=>{b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1;if(foco&&i===k)b.focus()});
+  platos.innerHTML=tipo.platos.map(([f,n,d])=>`<li><button aria-expanded="false">${n}</button><div class="detalle"><div><img src="img/${f}.jpg" alt="${n}" loading="lazy"><p>${d}</p></div></div></li>`).join('');
+  [...platos.children].forEach((li,i)=>li.firstElementChild.addEventListener('click',()=>elegir(i,tipo)));
+  elegir(0,tipo);
+}
+tipos.innerHTML=CARTA.map(t=>`<button role="tab" aria-controls="platos">${t.tipo}</button>`).join('');
+[...tipos.children].forEach((b,i)=>{
+  b.addEventListener('click',()=>abrirTipo(i));
+  b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();abrirTipo((i+d+CARTA.length)%CARTA.length,true)}});
+});
+abrirTipo(0);
+
+/* ---------- Arma tu parrilla ---------- */
+const CORTES=[
+ ['Picanha','picanha','575,0 752,0 792,38 560,326 449,222'],
+ ['Vacuno','vacuno','300,0 515,0 298,293 167,196'],
+ ['Pollo con tocino','pollo con tocino','300,376 425,452 208,780 85,712'],
+ ['Trutro de pollo','trutro de pollo','378,607 682,794 640,857 480,857 301,737'],
+ ['Alitas','alitas','148,258 279,348 50,678 0,655 0,440'],
+ ['Corazón de pollo','corazón de pollo','478,421 771,628 700,743 396,544']
+];
+const cortes=$('#cortes'),zonas=$('#zonas'),pedido=$('#pedido'),copiar=$('#copiar');let sel=[];
+cortes.innerHTML=CORTES.map(c=>`<button aria-pressed="false">${c[0]}</button>`).join('');
+zonas.innerHTML=CORTES.map(c=>`<polygon points="${c[2]}"/>`).join('');
+const frase=()=>`${CORTES[sel[0]][1]} y ${CORTES[sel[1]][1]}`;
+function pintarParrilla(){
+  [...cortes.children].forEach((b,i)=>b.setAttribute('aria-pressed',sel.includes(i)));
+  [...zonas.children].forEach((z,i)=>z.classList.toggle('si',sel.includes(i)));
+  $('#tabla').classList.toggle('listo',sel.length===2);
+  pedido.textContent=sel.length===2?`Tu parrilla: ${frase()}, con arroz, farofa y vinagreta.`:sel.length===1?`Va ${CORTES[sel[0]][1]}. Elige una más.`:'';
+  copiar.hidden=sel.length!==2;copiar.textContent='Copiar mi elección';
+}
+const alternar=i=>{sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel.slice(-1),i];pintarParrilla()};
+[...cortes.children].forEach((b,i)=>b.addEventListener('click',()=>alternar(i)));
+[...zonas.children].forEach((z,i)=>z.addEventListener('click',()=>alternar(i)));
+copiar.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(`Hola, quiero una Parrilla de la casa con ${frase()}.`);copiar.textContent='Copiado. Pégalo en un mensaje'}
+  catch{copiar.textContent='No se pudo copiar. Escríbelo en tu mensaje'}
+});
+pintarParrilla();
+
+/* ---------- Horario en hora de Santiago ---------- */
+{
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Santiago',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h=+p.hour,e=$('#estado');
+  const abierto=d!==1&&h>=12&&h<21;
+  e.classList.toggle('cerrado',!abierto);
+  e.textContent=abierto?'Abierto ahora, hasta las 21:00':d!==1&&h<12?'Cerrado ahora. Abrimos hoy a las 12:00':d===0?'Cerrado ahora. Abrimos el martes a las 12:00':'Cerrado ahora. Abrimos mañana a las 12:00';
+  e.append('. En feriados, confirma por Instagram.');
+}
+
+/* ---------- Cabecera ---------- */
+const cab=$('#cabecera'),ab=$('#abrir');
+const fijar=()=>cab.classList.toggle('fija',scrollY>40);
+addEventListener('scroll',fijar,{passive:true});fijar();
+const cerrar=()=>{cab.classList.remove('abierta');ab.setAttribute('aria-expanded',false);ab.textContent='Menú'};
+ab.addEventListener('click',()=>{const o=cab.classList.toggle('abierta');ab.setAttribute('aria-expanded',o);ab.textContent=o?'Cerrar':'Menú'});
+$('#enlaces').addEventListener('click',e=>{if(e.target.closest('a'))cerrar()});
+addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+}
+</script>
+</body>
+</html>
