@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto y reservas | La Casa Brasil</title>
+<meta name="description" content="Reserva, escribe o llama a La Casa Brasil. Pío Nono 262, Recoleta.">
+<meta property="og:title" content="Contacto y reservas | La Casa Brasil">
+<meta property="og:description" content="Reserva, escribe o llama a La Casa Brasil. Pío Nono 262, Recoleta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/estilo.css"><style>
+@view-transition{navigation:auto}
+.boton{transition:translate .2s,filter .2s}
+.boton:hover{translate:0 -2px}
+.tarjeta img,.foto{transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.marco{overflow:hidden;border-radius:6px;width:100%}
+.marco:hover img{scale:1.05}
+.oculta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body data-analytics="si">
+<header class="cabecera">
+  <div class="ancho">
+    <a class="logo" href="index.html" aria-label="La Casa Brasil, inicio"><svg viewBox="0 0 250 104" aria-hidden="true"><path fill="currentColor" d="M125 2 188 36H160Q125 10 90 36H62Z"/><path stroke="currentColor" stroke-width="3" d="M0 45h250M0 101h250"/><text fill="currentColor" font-family="Federo" font-size="23" transform="translate(21 92) rotate(-90)" textLength="36">LA</text><text fill="currentColor" font-family="Federo" font-size="43" x="30" y="88" textLength="218" lengthAdjust="spacingAndGlyphs">CASA BRASIL</text></svg></a>
+    <button class="abrir" aria-expanded="false" aria-controls="enlaces">Menú</button>
+    <nav class="enlaces" id="enlaces"><a href="index.html">Inicio</a><a href="carta.html">Carta</a><a href="la-casa.html">La casa</a><a href="eventos.html">Eventos</a><a href="contacto.html" aria-current="page">Contacto</a></nav>
+  </div>
+</header>
+<main>
+<section class="franja"><div class="ancho dos" style="align-items:start">
+  <div class="columna"><h1>Reserva o pregunta</h1><p>Completa el formulario y se abre WhatsApp con el mensaje listo. Tú decides si enviarlo.</p><p class="estado" data-estado></p><dl class="datos">
+  <dt>Dirección</dt><dd>Pío Nono 262, Recoleta, a pasos del cerro San Cristóbal</dd>
+  <dt>Horario</dt><dd>Martes a domingo, de 12:00 a 21:00. Cocina hasta las 20:30.</dd>
+  <dt>Teléfono</dt><dd><a href="tel:+56958264404">+56 9 5826 4404</a></dd>
+  <dt>Pagos</dt><dd>Crédito, débito y pago con el celular</dd>
+</dl></div>
+  <form class="campos" id="consulta">
+  <div class="dos">
+    <label>Motivo<select name="motivo"><option>Reservar una mesa</option><option>Cotizar un evento</option><option>Otra consulta</option></select></label>
+    <label>Tu nombre<input name="nombre" required maxlength="60" autocomplete="name"></label>
+    <label>Fecha<input name="fecha" type="date"></label>
+    <label>Personas<input name="personas" type="number" min="1" max="200" inputmode="numeric"></label>
+  </div>
+  <p class="alerta" id="lunes" hidden>Ese día es lunes y estamos cerrados. Elige otra fecha.</p>
+  <label>Mensaje (opcional)<textarea name="mensaje" maxlength="400"></textarea></label>
+  <div class="acciones"><button class="boton oscuro">Abrir en WhatsApp</button></div>
+</form>
+</div></section>
+<iframe class="mapa" loading="lazy" title="Mapa de La Casa Brasil" src="https://www.google.com/maps?q=La+Casa+Brasil,+P%C3%ADo+Nono+262,+Recoleta&amp;hl=es&amp;output=embed"></iframe>
+</main>
+<footer>
+  <div class="ancho">
+    <span>La Casa Brasil, Pío Nono 262, Recoleta, Santiago</span>
+    <span><a href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://www.pedidosya.cl/restaurantes/santiago/la-casa-brasil-e16cbaa8-186b-45fc-9f79-e2c0444f0c6c-menu" target="_blank" rel="noopener">PedidosYa</a> &nbsp; <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Casa+Brasil+P%C3%ADo+Nono+262+Recoleta+Santiago" target="_blank" rel="noopener">Google Maps</a></span>
+  </div>
+</footer>
+<a class="boton wasap" href="https://wa.me/56958264404" target="_blank" rel="noopener">WhatsApp</a>
+<script src="../comun/base.js"></script>
+</body>
+</html>

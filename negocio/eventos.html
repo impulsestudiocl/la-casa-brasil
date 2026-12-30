@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos y feijoada | La Casa Brasil</title>
+<meta name="description" content="Reserva La Casa Brasil desde 25 personas y entérate de las fechas de feijoada.">
+<meta property="og:title" content="Eventos y feijoada | La Casa Brasil">
+<meta property="og:description" content="Reserva La Casa Brasil desde 25 personas y entérate de las fechas de feijoada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/estilo.css"><style>
+@view-transition{navigation:auto}
+.boton{transition:translate .2s,filter .2s}
+.boton:hover{translate:0 -2px}
+.tarjeta img,.foto{transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.marco{overflow:hidden;border-radius:6px;width:100%}
+.marco:hover img{scale:1.05}
+.oculta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body data-analytics="si">
+<header class="cabecera">
+  <div class="ancho">
+    <a class="logo" href="index.html" aria-label="La Casa Brasil, inicio"><svg viewBox="0 0 250 104" aria-hidden="true"><path fill="currentColor" d="M125 2 188 36H160Q125 10 90 36H62Z"/><path stroke="currentColor" stroke-width="3" d="M0 45h250M0 101h250"/><text fill="currentColor" font-family="Federo" font-size="23" transform="translate(21 92) rotate(-90)" textLength="36">LA</text><text fill="currentColor" font-family="Federo" font-size="43" x="30" y="88" textLength="218" lengthAdjust="spacingAndGlyphs">CASA BRASIL</text></svg></a>
+    <button class="abrir" aria-expanded="false" aria-controls="enlaces">Menú</button>
+    <nav class="enlaces" id="enlaces"><a href="index.html">Inicio</a><a href="carta.html">Carta</a><a href="la-casa.html">La casa</a><a href="eventos.html" aria-current="page">Eventos</a><a href="contacto.html">Contacto</a></nav>
+  </div>
+</header>
+<main>
+<section class="selva franja"><div class="ancho dos">
+  <div class="columna"><h1>Celebra en la casa</h1><p>Desde 25 personas puedes reservar la casa completa para un cumpleaños o un evento de empresa.</p><a class="boton" href="contacto.html?motivo=evento">Cotizar un evento</a></div>
+  <div class="marco"><img class="foto" src="../img/salon.jpg" width="805" height="1075" alt="Salón de La Casa Brasil"></div>
+</div></section>
+<div class="cubos" aria-hidden="true"></div>
+<section class="franja"><div class="ancho"><h2>Lo que ponemos nosotros</h2><div class="tres">
+  <div class="columna"><h3>Un menú a tu medida</h3><p>Lo armamos contigo según tus invitados y la ocasión.</p></div>
+  <div class="columna"><h3>La decoración</h3><p>Dejamos el salón listo para que llegues a celebrar.</p></div>
+  <div class="columna"><h3>Cuatro pantallas</h3><p>Para mostrar tus fotos, videos o la presentación de la empresa.</p></div>
+</div></div></section>
+<section class="menta franja"><div class="ancho dos">
+  <div class="marco"><img class="foto" src="../img/feijoada.jpg" width="805" height="461" loading="lazy" alt="Feijoada con arroz, couve, farofa y naranja"></div>
+  <div class="columna"><h2>Feijoada, solo en fechas especiales</h2><p>La cantidad es limitada y anunciamos cada fecha en Instagram.</p><a class="boton oscuro" href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">Ver las fechas</a></div>
+</div></section>
+</main>
+<footer>
+  <div class="ancho">
+    <span>La Casa Brasil, Pío Nono 262, Recoleta, Santiago</span>
+    <span><a href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://www.pedidosya.cl/restaurantes/santiago/la-casa-brasil-e16cbaa8-186b-45fc-9f79-e2c0444f0c6c-menu" target="_blank" rel="noopener">PedidosYa</a> &nbsp; <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Casa+Brasil+P%C3%ADo+Nono+262+Recoleta+Santiago" target="_blank" rel="noopener">Google Maps</a></span>
+  </div>
+</footer>
+<a class="boton wasap" href="https://wa.me/56958264404" target="_blank" rel="noopener">WhatsApp</a>
+<script src="../comun/base.js"></script>
+</body>
+</html>

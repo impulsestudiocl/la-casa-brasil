@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La casa | La Casa Brasil</title>
+<meta name="description" content="El salón, el mural y la fachada de La Casa Brasil, en Pío Nono 262, Recoleta.">
+<meta property="og:title" content="La casa | La Casa Brasil">
+<meta property="og:description" content="El salón, el mural y la fachada de La Casa Brasil, en Pío Nono 262, Recoleta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/estilo.css"><style>
+@view-transition{navigation:auto}
+.boton{transition:translate .2s,filter .2s}
+.boton:hover{translate:0 -2px}
+.tarjeta img,.foto{transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.marco{overflow:hidden;border-radius:6px;width:100%}
+.marco:hover img{scale:1.05}
+.oculta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body data-analytics="si">
+<header class="cabecera">
+  <div class="ancho">
+    <a class="logo" href="index.html" aria-label="La Casa Brasil, inicio"><svg viewBox="0 0 250 104" aria-hidden="true"><path fill="currentColor" d="M125 2 188 36H160Q125 10 90 36H62Z"/><path stroke="currentColor" stroke-width="3" d="M0 45h250M0 101h250"/><text fill="currentColor" font-family="Federo" font-size="23" transform="translate(21 92) rotate(-90)" textLength="36">LA</text><text fill="currentColor" font-family="Federo" font-size="43" x="30" y="88" textLength="218" lengthAdjust="spacingAndGlyphs">CASA BRASIL</text></svg></a>
+    <button class="abrir" aria-expanded="false" aria-controls="enlaces">Menú</button>
+    <nav class="enlaces" id="enlaces"><a href="index.html">Inicio</a><a href="carta.html">Carta</a><a href="la-casa.html" aria-current="page">La casa</a><a href="eventos.html">Eventos</a><a href="contacto.html">Contacto</a></nav>
+  </div>
+</header>
+<main>
+<section class="franja"><div class="ancho dos">
+  <div class="columna"><h1>Brasil está hasta en las paredes</h1><p>La bandera del salón está hecha con cubos de madera pintados. En otro muro hay un tucán, una ronda de capoeira y el Cristo Redentor, dibujados en blanco y negro.</p></div>
+  <div class="marco"><img class="foto alta" src="../img/mural.jpg" width="805" height="1075" alt="Muro ilustrado con el Cristo Redentor, un tucán y capoeira"></div>
+</div></section>
+<div class="cubos" aria-hidden="true"></div>
+<section class="menta franja"><div class="ancho dos">
+  <div class="marco"><img class="foto" src="../img/salon.jpg" width="805" height="1075" loading="lazy" alt="Salón con sillones de cuero y muros de ladrillo"></div>
+  <div class="columna"><h2>Ven con quien quieras</h2><p>Hay acceso en silla de ruedas, los perros son bienvenidos y el estacionamiento en la calle es pagado.</p><p>Los niños tienen su Menú Kids, con lápices de colores para pintar mientras esperan.</p></div>
+</div></section>
+<section class="franja"><div class="ancho dos">
+  <div class="columna"><h2>Te esperamos en Pío Nono 262</h2><p class="estado" data-estado></p><dl class="datos">
+  <dt>Dirección</dt><dd>Pío Nono 262, Recoleta, a pasos del cerro San Cristóbal</dd>
+  <dt>Horario</dt><dd>Martes a domingo, de 12:00 a 21:00. Cocina hasta las 20:30.</dd>
+  <dt>Teléfono</dt><dd><a href="tel:+56958264404">+56 9 5826 4404</a></dd>
+  <dt>Pagos</dt><dd>Crédito, débito y pago con el celular</dd>
+</dl><a class="boton oscuro" href="https://www.google.com/maps/search/?api=1&amp;query=La+Casa+Brasil+P%C3%ADo+Nono+262+Recoleta+Santiago" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <div class="marco"><img class="foto alta" src="../img/fachada.jpg" width="805" height="1433" loading="lazy" alt="Fachada de ladrillo de La Casa Brasil"></div>
+</div></section>
+</main>
+<footer>
+  <div class="ancho">
+    <span>La Casa Brasil, Pío Nono 262, Recoleta, Santiago</span>
+    <span><a href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://www.pedidosya.cl/restaurantes/santiago/la-casa-brasil-e16cbaa8-186b-45fc-9f79-e2c0444f0c6c-menu" target="_blank" rel="noopener">PedidosYa</a> &nbsp; <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Casa+Brasil+P%C3%ADo+Nono+262+Recoleta+Santiago" target="_blank" rel="noopener">Google Maps</a></span>
+  </div>
+</footer>
+<a class="boton wasap" href="https://wa.me/56958264404" target="_blank" rel="noopener">WhatsApp</a>
+<script src="../comun/base.js"></script>
+</body>
+</html>

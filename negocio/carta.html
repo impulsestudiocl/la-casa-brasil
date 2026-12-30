@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta y precios | La Casa Brasil</title>
+<meta name="description" content="Carta de La Casa Brasil con fotos y precios: coxinha, strogonoff, parmegiana, parrilla, açaí y jugos naturales.">
+<meta property="og:title" content="Carta y precios | La Casa Brasil">
+<meta property="og:description" content="Carta de La Casa Brasil con fotos y precios: coxinha, strogonoff, parmegiana, parrilla, açaí y jugos naturales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/estilo.css"><style>
+@view-transition{navigation:auto}
+.boton{transition:translate .2s,filter .2s}
+.boton:hover{translate:0 -2px}
+.tarjeta img,.foto{transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.marco{overflow:hidden;border-radius:6px;width:100%}
+.marco:hover img{scale:1.05}
+.oculta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:36px 24px;margin:26px 0 64px}
+.tarjeta{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tarjeta h3{margin-top:6px;font-size:23px}
+.tarjeta p{font-size:15px;line-height:1.45;color:#3c5445}
+.tarjeta strong{margin-top:auto;font:400 25px/1.2 var(--display);color:var(--hoja)}
+.tarjeta .boton{width:100%}
+.saltos{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 34px;font-weight:600}
+.saltos a{padding:8px 0}
+dialog{width:min(440px,100% - 32px);border:0;border-radius:8px;padding:28px;background:var(--blanco);color:var(--tinta)}
+dialog[open]{animation:subir .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes subir{from{opacity:0;translate:0 24px}}
+dialog::backdrop{background:rgb(7 25 15/.72)}
+dialog .columna{gap:14px}
+@media(max-width:600px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.tarjeta h3{font-size:20px}.tarjeta .boton{padding-inline:8px;font-size:15px}}
+.aviso{background:var(--noche);color:#fff;border-radius:6px;padding:12px 16px;font-size:15px}
+</style>
+</head>
+<body data-analytics="si">
+<header class="cabecera">
+  <div class="ancho">
+    <a class="logo" href="index.html" aria-label="La Casa Brasil, inicio"><svg viewBox="0 0 250 104" aria-hidden="true"><path fill="currentColor" d="M125 2 188 36H160Q125 10 90 36H62Z"/><path stroke="currentColor" stroke-width="3" d="M0 45h250M0 101h250"/><text fill="currentColor" font-family="Federo" font-size="23" transform="translate(21 92) rotate(-90)" textLength="36">LA</text><text fill="currentColor" font-family="Federo" font-size="43" x="30" y="88" textLength="218" lengthAdjust="spacingAndGlyphs">CASA BRASIL</text></svg></a>
+    <button class="abrir" aria-expanded="false" aria-controls="enlaces">Menú</button>
+    <nav class="enlaces" id="enlaces"><a href="index.html">Inicio</a><a href="carta.html" aria-current="page">Carta</a><a href="la-casa.html">La casa</a><a href="eventos.html">Eventos</a><a href="contacto.html">Contacto</a></nav>
+  </div>
+</header>
+<main>
+<section class="franja"><div class="ancho"><h1>La carta</h1><p style="margin-top:14px">Paga cada plato con débito o crédito. En esta versión el pago es una simulación; para pedir de verdad usa <a href="https://www.pedidosya.cl/restaurantes/santiago/la-casa-brasil-e16cbaa8-186b-45fc-9f79-e2c0444f0c6c-menu" target="_blank" rel="noopener">PedidosYa</a>.</p><nav class="saltos" aria-label="Categorías"><a href="#picar">Para picar</a><a href="#fondo">Platos de fondo</a><a href="#parrilla">Parrilla y acompañamientos</a><a href="#postres">Postres y açaí</a><a href="#jugos">Jugos naturales</a></nav><h2 id="picar">Para picar</h2><ul class="grilla"><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/papas.jpg" width="276" height="276" loading="lazy" alt="Papas fritas"></div><h3>Papas fritas</h3><p>250 g, con parmesano y ciboulette.</p><strong>$5.800</strong><button type="button" class="boton" data-nombre="Papas fritas" data-precio="5800" aria-label="Pagar Papas fritas con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/coxinha-casa.jpg" width="276" height="276" loading="lazy" alt="Coxinha de la casa"></div><h3>Coxinha de la casa</h3><p>Pollo con queso crema, sin masa. 4 unidades.</p><strong>$8.800</strong><button type="button" class="boton" data-nombre="Coxinha de la casa" data-precio="8800" aria-label="Pagar Coxinha de la casa con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/coxinha-pollo.jpg" width="276" height="276" loading="lazy" alt="Coxinha de pollo"></div><h3>Coxinha de pollo</h3><p>La tradicional, con kétchup. 8 unidades.</p><strong>$7.100</strong><button type="button" class="boton" data-nombre="Coxinha de pollo" data-precio="7100" aria-label="Pagar Coxinha de pollo con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/mechada.jpg" width="276" height="276" loading="lazy" alt="Croqueta de carne mechada"></div><h3>Croqueta de carne mechada</h3><p>Masa de mandioca y salsa barbacoa. 4 unidades.</p><strong>$11.000</strong><button type="button" class="boton" data-nombre="Croqueta de carne mechada" data-precio="11000" aria-label="Pagar Croqueta de carne mechada con Webpay (simulación)">Pagar con Webpay</button></li></ul><h2 id="fondo">Platos de fondo</h2><ul class="grilla"><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/clasico.jpg" width="276" height="276" loading="lazy" alt="Clásico brasileño"></div><h3>Clásico brasileño</h3><p>Filete a la parrilla, arroz, porotos y papas fritas.</p><strong>$19.990</strong><button type="button" class="boton" data-nombre="Clásico brasileño" data-precio="19990" aria-label="Pagar Clásico brasileño con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/strogonoff-pollo.jpg" width="276" height="276" loading="lazy" alt="Strogonoff de pollo"></div><h3>Strogonoff de pollo</h3><p>Con champiñones, arroz blanco y papas hilo.</p><strong>$14.990</strong><button type="button" class="boton" data-nombre="Strogonoff de pollo" data-precio="14990" aria-label="Pagar Strogonoff de pollo con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/strogonoff-carne.jpg" width="276" height="276" loading="lazy" alt="Strogonoff de carne"></div><h3>Strogonoff de carne</h3><p>Filete con champiñones, arroz y papas hilo.</p><strong>$18.990</strong><button type="button" class="boton" data-nombre="Strogonoff de carne" data-precio="18990" aria-label="Pagar Strogonoff de carne con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/parmegiana.jpg" width="276" height="276" loading="lazy" alt="Filete a la parmegiana"></div><h3>Filete a la parmegiana</h3><p>Queso gratinado, arroz y papas fritas.</p><strong>$20.000</strong><button type="button" class="boton" data-nombre="Filete a la parmegiana" data-precio="20000" aria-label="Pagar Filete a la parmegiana con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/milanesa.jpg" width="276" height="276" loading="lazy" alt="Pollo a la milanesa"></div><h3>Pollo a la milanesa</h3><p>Con arroz, ensalada y una lata de guaraná.</p><strong>$12.500</strong><button type="button" class="boton" data-nombre="Pollo a la milanesa" data-precio="12500" aria-label="Pagar Pollo a la milanesa con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/longaniza.jpg" width="276" height="276" loading="lazy" alt="Parrilla de longaniza"></div><h3>Parrilla de longaniza</h3><p>Con arroz, farofa, pebre y guaraná.</p><strong>$12.500</strong><button type="button" class="boton" data-nombre="Parrilla de longaniza" data-precio="12500" aria-label="Pagar Parrilla de longaniza con Webpay (simulación)">Pagar con Webpay</button></li></ul><h2 id="parrilla">Parrilla y acompañamientos</h2><ul class="grilla"><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/parrilla.jpg" width="276" height="276" loading="lazy" alt="Parrilla de la casa"></div><h3>Parrilla de la casa</h3><p>Dos brochetas, arroz, farofa y vinagreta.</p><strong>$17.990</strong><button type="button" class="boton" data-nombre="Parrilla de la casa" data-precio="17990" aria-label="Pagar Parrilla de la casa con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/yuca.jpg" width="276" height="276" loading="lazy" alt="Yuca frita"></div><h3>Yuca frita</h3><p>Porción de 220 g.</p><strong>$5.000</strong><button type="button" class="boton" data-nombre="Yuca frita" data-precio="5000" aria-label="Pagar Yuca frita con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/ensalada.jpg" width="276" height="276" loading="lazy" alt="Ensalada de la casa"></div><h3>Ensalada de la casa</h3><p>Ingredientes del día y salsa.</p><strong>$6.300</strong><button type="button" class="boton" data-nombre="Ensalada de la casa" data-precio="6300" aria-label="Pagar Ensalada de la casa con Webpay (simulación)">Pagar con Webpay</button></li></ul><h2 id="postres">Postres y açaí</h2><ul class="grilla"><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/leche-asada.jpg" width="276" height="276" loading="lazy" alt="Leche asada de la casa"></div><h3>Leche asada de la casa</h3><p>Con praliné de nueces y maní.</p><strong>$5.100</strong><button type="button" class="boton" data-nombre="Leche asada de la casa" data-precio="5100" aria-label="Pagar Leche asada de la casa con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/acai.jpg" width="276" height="276" loading="lazy" alt="Açaí"></div><h3>Açaí</h3><p>Vaso de 400 cc con toppings.</p><strong>$7.500</strong><button type="button" class="boton" data-nombre="Açaí" data-precio="7500" aria-label="Pagar Açaí con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/acai-doble.jpg" width="276" height="276" loading="lazy" alt="Doble açaí con pitaya"></div><h3>Doble açaí con pitaya</h3><p>Dos vasos de 400 cc, mismos toppings.</p><strong>$12.000</strong><button type="button" class="boton" data-nombre="Doble açaí con pitaya" data-precio="12000" aria-label="Pagar Doble açaí con pitaya con Webpay (simulación)">Pagar con Webpay</button></li></ul><h2 id="jugos">Jugos naturales</h2><ul class="grilla"><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/maracuya.jpg" width="276" height="276" loading="lazy" alt="Jugo de maracuyá"></div><h3>Jugo de maracuyá</h3><p>400 ml.</p><strong>$4.500</strong><button type="button" class="boton" data-nombre="Jugo de maracuyá" data-precio="4500" aria-label="Pagar Jugo de maracuyá con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/mango.jpg" width="276" height="276" loading="lazy" alt="Jugo de mango"></div><h3>Jugo de mango</h3><p>400 ml.</p><strong>$4.500</strong><button type="button" class="boton" data-nombre="Jugo de mango" data-precio="4500" aria-label="Pagar Jugo de mango con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/frutilla.jpg" width="276" height="276" loading="lazy" alt="Jugo de frutilla"></div><h3>Jugo de frutilla</h3><p>400 ml.</p><strong>$4.500</strong><button type="button" class="boton" data-nombre="Jugo de frutilla" data-precio="4500" aria-label="Pagar Jugo de frutilla con Webpay (simulación)">Pagar con Webpay</button></li><li class="tarjeta"><div class="marco"><img class="foto cuadrada" src="../img/carta/frutos-rojos.jpg" width="276" height="276" loading="lazy" alt="Jugo de frutos rojos"></div><h3>Jugo de frutos rojos</h3><p>400 ml.</p><strong>$4.500</strong><button type="button" class="boton" data-nombre="Jugo de frutos rojos" data-precio="4500" aria-label="Pagar Jugo de frutos rojos con Webpay (simulación)">Pagar con Webpay</button></li></ul><p class="nota">Precios publicados en PedidosYa al 30 de diciembre de 2026, sin promociones. En el local pueden variar.</p></div></section>
+<dialog id="pago" aria-labelledby="titulo-pago">
+  <div class="columna" id="paso-pago">
+    <h3 id="titulo-pago">Pago con Webpay (simulación)</h3>
+    <p id="que"></p>
+    <p class="aviso">Es una demostración: no se conecta con Webpay, no pide datos de tarjeta y no se cobra nada.</p>
+    <div class="acciones"><button type="button" class="boton" id="aprobar">Simular pago aprobado</button><button type="button" class="boton linea" id="rechazar">Simular rechazo</button></div>
+    <button type="button" class="boton linea" data-cerrar>Cancelar</button>
+  </div>
+  <div class="columna" id="paso-fin" hidden>
+    <h3 id="titulo-fin"></h3>
+    <p id="texto-fin" role="status"></p>
+    <button type="button" class="boton oscuro" id="cerrar-fin" data-cerrar>Cerrar</button>
+  </div>
+</dialog>
+</main>
+<footer>
+  <div class="ancho">
+    <span>La Casa Brasil, Pío Nono 262, Recoleta, Santiago</span>
+    <span><a href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://www.pedidosya.cl/restaurantes/santiago/la-casa-brasil-e16cbaa8-186b-45fc-9f79-e2c0444f0c6c-menu" target="_blank" rel="noopener">PedidosYa</a> &nbsp; <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Casa+Brasil+P%C3%ADo+Nono+262+Recoleta+Santiago" target="_blank" rel="noopener">Google Maps</a></span>
+  </div>
+</footer>
+<a class="boton wasap" href="https://wa.me/56958264404" target="_blank" rel="noopener">WhatsApp</a>
+<script src="../comun/base.js"></script><script>
+const d=$('#pago'),paso=$('#paso-pago'),fin=$('#paso-fin');let n='',p='';
+document.querySelectorAll('[data-precio]').forEach(b=>b.addEventListener('click',()=>{
+  n=b.dataset.nombre;p='$'+Number(b.dataset.precio).toLocaleString('es-CL',{useGrouping:'always'});
+  $('#que').textContent=n+', '+p;paso.hidden=false;fin.hidden=true;d.showModal();
+}));
+const terminar=ok=>{
+  paso.hidden=true;fin.hidden=false;
+  $('#titulo-fin').textContent=ok?'Pago de prueba aprobado':'Pago de prueba rechazado';
+  $('#texto-fin').textContent=ok?`Comprobante de prueba N.º ${String(Date.now()%100000).padStart(5,'0')}: ${n}, ${p}. No se cobró nada.`:'Así se vería un rechazo. No se cobró nada y puedes intentarlo de nuevo.';
+  $('#cerrar-fin').focus();
+};
+$('#aprobar').addEventListener('click',()=>terminar(true));
+$('#rechazar').addEventListener('click',()=>terminar(false));
+d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-cerrar]'))d.close()});
+</script>
+</body>
+</html>
