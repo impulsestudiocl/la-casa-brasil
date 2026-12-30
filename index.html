@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Casa Brasil</title>
-<meta name="claude:search" content="Sitio web de La Casa Brasil, restaurante de comida brasileña en Pío Nono 262, Recoleta, Santiago. Permite recorrer la carta con fotos, armar una parrilla eligiendo dos brochetas, conocer la feijoada, el açaí, el menú ejecutivo y los eventos, y ver horario y dirección. Diseño tropical con un mural animado de cubos de madera verdes y amarillos.">
+<meta name="claude:search" content="Sitio web de La Casa Brasil, restaurante de comida brasileña en Pío Nono 262, Recoleta, Santiago. Permite recorrer la carta con fotos, armar una parrilla eligiendo dos brochetas, probar un pedido a domicilio simulado, reservar, conocer la feijoada, el açaí, el menú ejecutivo y los eventos, y ver horario y dirección. Diseño tropical con un mural animado de cubos de madera verdes y amarillos.">
 <meta name="description" content="Restaurante brasileño en Pío Nono 262, Recoleta. Picanha, coxinha, strogonoff, feijoada y açaí. Martes a domingo, de 12:00 a 21:00.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,9 +154,68 @@ li.activo .detalle>div{visibility:visible}
 footer{background:var(--selva);color:#fff;padding:32px 0 44px}
 footer .ancho{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 footer a{text-underline-offset:4px;padding:8px 0}
+
+/* pedido de prueba */
+.pedir{background:#eef3e4}
+.aviso{margin-top:20px;max-width:none;background:var(--noche);color:#fff;border-radius:6px;padding:14px 20px}
+.aviso strong{color:var(--amarillo);font-weight:600}
+.aviso a{font-weight:600;text-underline-offset:4px}
+.tienda{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{min-height:44px;padding:6px 16px;border-radius:6px;border:1.5px solid rgb(16 41 26/.3);background:none;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--selva);border-color:var(--selva);color:#fff}
+.productos li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgb(16 41 26/.16)}
+.foto{width:72px;height:72px;border-radius:4px;object-fit:cover}
+.cubo{background:conic-gradient(var(--amarillo) 25%,var(--hoja) 0 50%,#e8ac12 0 75%,#26894a 0)}
+.productos b,.lineas b{display:block;font:400 22px/1.2 var(--display)}
+.productos p{font-size:14.5px;line-height:1.45;color:#3c5445}
+.compra{display:grid;gap:8px;justify-items:end}
+.compra span{font-weight:600}
+.mas{min-height:44px;padding:4px 16px;border-radius:6px;border:0;background:var(--amarillo);color:var(--tinta);font-weight:600;cursor:pointer}
+.cant{display:inline-flex;align-items:center;gap:4px}
+.cant button{width:44px;height:44px;border-radius:6px;border:1.5px solid currentColor;background:none;font-size:20px;line-height:1;cursor:pointer}
+.cant output{min-width:28px;text-align:center;font-weight:600}
+.nota{margin-top:16px;font-size:14.5px;color:#3c5445;max-width:64ch}
+.bolsa{position:sticky;top:96px;max-height:calc(100svh - 120px);overflow:auto;background:var(--selva);color:#fff;border-radius:6px;padding:26px;scroll-margin-top:90px}
+.bolsa h3{margin-bottom:14px}
+.lineas li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid rgb(255 255 255/.18)}
+.lineas b{font-size:19px}
+.total{display:flex;justify-content:space-between;gap:16px;font:400 30px/1.2 var(--display);margin:18px 0;color:var(--amarillo)}
+.bolsa .boton{width:100%}
+.bolsa .nota{color:#cfe0d3}
+.campos{display:grid;gap:14px}
+.campos label{display:grid;gap:5px;font-weight:600;font-size:15px}
+.campos input,.campos select,.campos textarea{font:16px/1.4 var(--texto);width:100%;min-height:46px;padding:9px 12px;border-radius:6px;border:1.5px solid rgb(16 41 26/.35);background:#fff;color:var(--tinta)}
+.campos textarea{min-height:80px;resize:vertical}
+.campos fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.campos legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
+.campos fieldset label{display:flex;align-items:center;gap:8px;min-height:40px;font-weight:500}
+.campos fieldset input{width:20px;min-height:20px;accent-color:var(--amarillo)}
+.enlace{background:none;border:0;padding:10px 0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pasos{margin:18px 0}
+.pasos li{display:flex;align-items:center;gap:14px;padding:9px 0;opacity:.5;transition:opacity .4s}
+.pasos li::before{content:"";width:22px;height:22px;flex:none;background:rgb(255 255 255/.25);transition:rotate .5s var(--suave),background .3s}
+.pasos li.hecho{opacity:1;font-weight:600}
+.pasos li.hecho::before{background:var(--amarillo);rotate:90deg}
+.flotante{position:fixed;left:16px;right:16px;bottom:16px;z-index:15;display:none;box-shadow:0 10px 30px rgb(0 0 0/.35)}
+
+/* reservas */
+.contacto{background:var(--amarillo)}
+.contacto .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.contacto .lado{display:grid;gap:22px;justify-items:start}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.alerta{color:#8d2a18;font-weight:600}
+.nota-google{font:400 clamp(30px,3vw,40px)/1.2 var(--display);color:var(--hoja)}
+.mapa{grid-column:1/-1;width:100%;height:360px;border:0;border-radius:4px}
+
+/* panel de prueba */
+dialog{width:min(680px,100% - 32px);max-height:85svh;border:0;border-radius:8px;padding:26px;background:var(--blanco);color:var(--tinta)}
+dialog::backdrop{background:rgb(7 25 15/.7)}
+dialog li{border-bottom:1px solid rgb(16 41 26/.18);padding:16px 0;display:grid;gap:6px;justify-items:start;overflow-wrap:anywhere}
+.pie-boton{background:none;border:0;padding:8px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-@media(max-width:960px){
+@media(max-width:1100px){
   .abrir{display:block}
   .enlaces{position:absolute;inset:76px 0 auto;background:var(--selva);flex-direction:column;align-items:flex-start;gap:4px;padding:12px 24px 32px;display:none}
   .abierta .enlaces{display:flex}
@@ -169,6 +228,12 @@ footer a{text-underline-offset:4px;padding:8px 0}
   .portada p{font-size:18px}
   .carta .ancho,.brasas .ancho,.acai,.feijoada .ancho,.mediodia .ancho,.visita .ancho{grid-template-columns:minmax(0,1fr)}
   .vitrina{display:none}
+  .tienda,.contacto .ancho{grid-template-columns:minmax(0,1fr)}
+  .bolsa{position:static;max-height:none}
+  .flotante.visible{display:inline-flex}
+  .productos li{grid-template-columns:56px minmax(0,1fr);row-gap:8px}
+  .foto{width:56px;height:56px;align-self:start}
+  .compra{grid-column:2;display:flex;justify-content:space-between;align-items:center}
   .platos button[aria-expanded=true]{translate:0 0}
   .detalle p{padding-left:0}
   .detalle img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;margin:6px 0 12px}
@@ -204,12 +269,13 @@ footer a{text-underline-offset:4px;padding:8px 0}
     <button class="abrir" id="abrir" aria-expanded="false" aria-controls="enlaces">Menú</button>
     <nav class="enlaces" id="enlaces">
       <a href="#carta">Carta</a>
+      <a href="#pedir">Pedir</a>
       <a href="#brasas">Parrilla</a>
       <a href="#acai">Açaí</a>
       <a href="#feijoada">Feijoada</a>
       <a href="#casa">La casa</a>
       <a href="#visita">Cómo llegar</a>
-      <a class="boton" href="https://ig.me/m/lacasabrasilcl" target="_blank" rel="noopener">Escríbenos</a>
+      <a class="boton" href="#contacto">Reservar</a>
     </nav>
   </div>
 </header>
@@ -222,8 +288,8 @@ footer a{text-underline-offset:4px;padding:8px 0}
     <h1>Un pedacito de Brasil en Chile</h1>
     <p>Comida brasileña en Pío Nono 262, Recoleta. Abrimos de martes a domingo, de&nbsp;12:00&nbsp;a&nbsp;21:00.</p>
     <div class="acciones">
-      <a class="boton" href="#carta">Ver la carta</a>
-      <a class="boton linea" href="#visita">Cómo llegar</a>
+      <a class="boton" href="#pedir">Pedir a domicilio</a>
+      <a class="boton linea" href="#carta">Ver la carta</a>
     </div>
   </div>
 </section>
@@ -234,7 +300,7 @@ footer a{text-underline-offset:4px;padding:8px 0}
       <h2>¿Qué se te antoja?</h2>
       <div class="tipos" id="tipos" role="tablist" aria-label="Tipos de plato"></div>
       <ul class="platos" id="platos"></ul>
-      <p class="pie-carta">Para ver la carta completa y sus precios, <a href="https://ig.me/m/lacasabrasilcl" target="_blank" rel="noopener">escríbenos por Instagram</a>.</p>
+      <p class="pie-carta">Precios de la carta de delivery en <a href="https://www.pedidosya.cl/restaurantes/santiago/la-casa-brasil-e16cbaa8-186b-45fc-9f79-e2c0444f0c6c-menu" target="_blank" rel="noopener">PedidosYa</a> al 30 de diciembre de 2026, sin promociones. En el local pueden variar. Por los platos sin precio, <a href="#contacto">pregúntanos</a>.</p>
     </div>
     <div class="vitrina" id="vitrina" role="img" aria-label=""></div>
   </div>
@@ -248,10 +314,62 @@ footer a{text-underline-offset:4px;padding:8px 0}
     </div>
     <div class="lado">
       <h2>Arma tu Parrilla de la casa</h2>
-      <p>Elige dos brochetas, en la foto o en la lista. Las hacemos al carbón y llegan con arroz, farofa y vinagreta.</p>
+      <p>Elige dos brochetas, en la foto o en la lista. Las hacemos al carbón y llegan con arroz, farofa y vinagreta. $17.990.</p>
       <div class="cortes" id="cortes"></div>
       <p class="pedido" id="pedido" aria-live="polite"></p>
-      <button class="boton" id="copiar" hidden>Copiar mi elección</button>
+      <div class="acciones" id="elegida" hidden><button class="boton" id="sumar">Agregar al pedido de prueba</button><button class="boton linea" id="copiar">Copiar mi elección</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="pedir franja" id="pedir">
+  <div class="ancho">
+    <h2>Pide a domicilio</h2>
+    <p class="aviso"><strong>Pedido de prueba.</strong> No llega al local y no se cobra nada. Para pedir de verdad, usa <a href="https://www.pedidosya.cl/restaurantes/santiago/la-casa-brasil-e16cbaa8-186b-45fc-9f79-e2c0444f0c6c-menu" target="_blank" rel="noopener">PedidosYa</a>.</p>
+    <div class="tienda">
+      <div>
+        <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+        <ul class="productos" id="productos"></ul>
+        <p class="nota">Productos y precios publicados en PedidosYa al 30 de diciembre de 2026, sin promociones. No incluyen el envío.</p>
+      </div>
+      <aside class="bolsa" id="bolsa" aria-label="Tu pedido">
+        <div id="carro">
+          <h3>Tu pedido</h3>
+          <p id="vacio">Todavía no agregas nada. Elige un plato de la lista.</p>
+          <ul class="lineas" id="lineas"></ul>
+          <div id="resumen" hidden>
+            <p class="total"><span>Total</span><span id="total"></span></p>
+            <button class="boton" id="seguir">Continuar</button>
+          </div>
+        </div>
+        <form id="datos" class="campos" hidden>
+          <h3>¿Dónde lo llevamos?</h3>
+          <button type="button" class="enlace" id="ejemplo">Rellenar con datos de prueba</button>
+          <fieldset><legend>Entrega</legend>
+            <label><input type="radio" name="tipo" value="Delivery" checked> A domicilio</label>
+            <label><input type="radio" name="tipo" value="Retiro"> Retiro en el local</label>
+          </fieldset>
+          <label>Nombre<input name="nombre" required maxlength="60" autocomplete="off"></label>
+          <label>Teléfono<input name="tel" type="tel" required minlength="8" maxlength="16" autocomplete="off"></label>
+          <label id="campo-dir">Dirección<input name="dir" required maxlength="120" autocomplete="off"></label>
+          <label>Indicaciones (opcional)<textarea name="notas" maxlength="240"></textarea></label>
+          <fieldset><legend>Pago simulado</legend>
+            <label><input type="radio" name="pago" value="Efectivo" checked> Efectivo</label>
+            <label><input type="radio" name="pago" value="Tarjeta al recibir"> Tarjeta al recibir</label>
+            <label><input type="radio" name="pago" value="Webpay Plus"> Webpay Plus</label>
+          </fieldset>
+          <p class="total"><span>Total</span><span id="total2"></span></p>
+          <button class="boton">Confirmar pedido de prueba</button>
+          <button type="button" class="enlace" id="volver">Volver a mi pedido</button>
+        </form>
+        <div id="seguimiento" hidden>
+          <h3 id="num" tabindex="-1"></h3>
+          <p id="detalle-pedido"></p>
+          <ol class="pasos" id="pasos" aria-live="polite"></ol>
+          <p class="nota">Es una simulación: nadie está preparando este pedido.</p>
+          <button class="boton" id="nuevo">Hacer otro pedido</button>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
@@ -262,6 +380,7 @@ footer a{text-underline-offset:4px;padding:8px 0}
     <h2>Açaí a tu manera</h2>
     <p>Viene de Brasil y lo servimos cremoso y bien frío, en vaso, en bowl o como shake. Los toppings los pones tú:</p>
     <p class="toppings">frutilla, plátano, granola, quinoa pop, leche en polvo y leche condensada</p>
+    <p>En delivery, el vaso de 400&nbsp;cc cuesta $7.500, y dos vasos con pitaya, $12.000.</p>
     <p>También lo mezclamos con pitaya. Las promociones del mes salen primero en <a href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">@lacasabrasilcl</a>.</p>
   </div>
 </section>
@@ -309,15 +428,42 @@ footer a{text-underline-offset:4px;padding:8px 0}
   </div>
 </section>
 
+<section class="contacto franja" id="contacto">
+  <div class="ancho">
+    <div class="lado">
+      <h2>Reserva o pregunta</h2>
+      <p>Completa lo que quieras decirnos y te armamos el mensaje. Se abre en WhatsApp y tú decides si enviarlo.</p>
+      <p>También puedes llamar al <a href="tel:+56958264404">+56 9 5826 4404</a>.</p>
+    </div>
+    <form class="campos" id="consulta">
+      <div class="dos">
+        <label>Motivo<select name="motivo"><option>Reservar una mesa</option><option>Cotizar un evento</option><option>Fecha de la feijoada</option><option>Otra consulta</option></select></label>
+        <label>Tu nombre<input name="nombre" required maxlength="60" autocomplete="name"></label>
+        <label>Fecha<input name="fecha" type="date"></label>
+        <label>Personas<input name="personas" type="number" min="1" max="200" inputmode="numeric"></label>
+      </div>
+      <p class="alerta" id="lunes" hidden>Ese día es lunes y estamos cerrados. Elige otra fecha.</p>
+      <label>Mensaje (opcional)<textarea name="mensaje" maxlength="400"></textarea></label>
+      <div class="acciones"><button class="boton oscuro">Abrir en WhatsApp</button><button type="button" class="boton linea" id="copiar-consulta">Copiar para Instagram</button></div>
+    </form>
+  </div>
+</section>
+
 <section class="visita franja" id="visita">
   <div class="ancho">
     <div class="lado">
       <h2>Te esperamos en Pío Nono 262</h2>
       <p class="estado" id="estado"></p>
+      <p class="nota-google">4,8 de 5 en Google, con más de 220 reseñas</p>
       <dl class="datos">
         <dt>Dirección</dt><dd>Pío Nono 262, Recoleta, a pasos del cerro San Cristóbal</dd>
         <dt>Horario</dt><dd>Martes a domingo, de 12:00 a 21:00. Lunes cerrado.</dd>
-        <dt>Delivery</dt><dd>Búscanos como La Casa Brasil en PedidosYa</dd>
+        <dt>Cocina</dt><dd>Abierta hasta las 20:30</dd>
+        <dt>Teléfono</dt><dd><a href="tel:+56958264404">+56 9 5826 4404</a></dd>
+        <dt>Delivery</dt><dd><a href="https://www.pedidosya.cl/restaurantes/santiago/la-casa-brasil-e16cbaa8-186b-45fc-9f79-e2c0444f0c6c-menu" target="_blank" rel="noopener">La Casa Brasil en PedidosYa</a></dd>
+        <dt>Pagos</dt><dd>Crédito, débito y pago con el celular</dd>
+        <dt>Por persona</dt><dd>Entre $10.000 y $30.000</dd>
+        <dt>Además</dt><dd>Acceso en silla de ruedas, perros bienvenidos y estacionamiento pagado en la calle</dd>
         <dt>Contacto</dt><dd>Mensaje directo a <a href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">@lacasabrasilcl</a></dd>
       </dl>
       <div class="acciones">
@@ -326,6 +472,7 @@ footer a{text-underline-offset:4px;padding:8px 0}
       </div>
     </div>
     <img src="img/fachada.jpg" width="805" height="1433" loading="lazy" alt="Fachada de ladrillo de La Casa Brasil, con el letrero, el número 262 y plantas a los lados de la puerta">
+    <div id="mapa" style="display:contents"></div>
   </div>
 </section>
 </main>
@@ -336,8 +483,16 @@ footer a{text-underline-offset:4px;padding:8px 0}
     <a class="logo" href="#inicio" aria-label="Volver al inicio"><svg viewBox="0 0 250 104" aria-hidden="true"><use href="#marca"/></svg></a>
     <span>Pío Nono 262, Recoleta, Santiago</span>
     <a href="https://www.instagram.com/lacasabrasilcl/" target="_blank" rel="noopener">Instagram</a>
+    <button class="pie-boton" id="abrir-panel">Panel de pedidos (demo)</button>
   </div>
 </footer>
+<a class="boton flotante" id="flotante" href="#bolsa"></a>
+<dialog id="panel" aria-labelledby="titulo-panel">
+  <h3 id="titulo-panel">Panel de pedidos (demo)</h3>
+  <p>Así vería el local los pedidos. Aquí solo aparecen los de prueba hechos en este navegador.</p>
+  <ul id="ordenes"></ul>
+  <div class="acciones" style="margin-top:20px"><button class="boton oscuro" id="cerrar-panel">Cerrar</button><button class="boton linea" id="borrar-panel">Borrar pedidos de prueba</button></div>
+</dialog>
 
 <script>
 {
@@ -430,18 +585,18 @@ mural($('#tchau'),(W,H)=>{
 /* ---------- Carta ---------- */
 const CARTA=[
  {tipo:'Entradas',fondo:'#f4bd1a',sobre:'#10291a',platos:[
-  ['coxinha','Coxinha de la casa','Sin masa: puro pollo desmenuzado con queso crema, crujiente por fuera. Con mayonesa de la casa y parmesano rallado.'],
+  ['coxinha','Coxinha de la casa','Sin masa: puro pollo desmenuzado con queso crema, crujiente por fuera. Con mayonesa de la casa y parmesano rallado. 4 unidades: $8.800.'],
   ['croqueta-feijoada','Croqueta de feijoada','Porotos negros, tocino, panceta, carne seca y couve. Va sobre mayonesa de ajo, con pebre brasileño.'],
-  ['mechada','Croqueta de carne mechada','Masa de yuca rellena de carne mechada, con salsa barbecue hecha en la casa.'],
+  ['mechada','Croqueta de carne mechada','Masa de yuca rellena de carne mechada, con salsa barbecue hecha en la casa. 4 unidades: $11.000.'],
   ['panceta','Panceta enrollada','Dos días de marinada, ocho horas de cocción lenta y fritura al final. Con mermelada de guayaba y limón.'],
   ['bolinha','Bolinha de queso','La croqueta de los cumpleaños brasileños: crujiente por fuera, queso derretido por dentro.']]},
  {tipo:'A la parrilla',fondo:'#0d3b22',sobre:'#ffffff',platos:[
   ['picanha','Picanha','Punta de ganso a la parrilla con arroz, porotos y papas fritas.'],
-  ['parrilla','Parrilla de la casa','Dos brochetas a elección con arroz, farofa y vinagreta.'],
+  ['parrilla','Parrilla de la casa','Dos brochetas a elección con arroz, farofa y vinagreta. $17.990.'],
   ['pan-ajo','Pan de ajo','Relleno con crema de ajo y hecho a la brasa. El clásico de todo asado brasileño.']]},
  {tipo:'Platos de fondo',fondo:'#c8402c',sobre:'#ffffff',platos:[
-  ['strogonoff','Strogonoff','De carne o de pollo, con champiñones y salsa cremosa. Con arroz blanco y papas hilo.'],
-  ['parmegiana','Parmegiana','Apanado crocante con salsa de tomate de la casa y queso derretido, servido con arroz y papas fritas.'],
+  ['strogonoff','Strogonoff','De carne o de pollo, con champiñones y salsa cremosa. Con arroz blanco y papas hilo. Pollo $14.990, carne $18.990.'],
+  ['parmegiana','Parmegiana','Apanado crocante con salsa de tomate de la casa y queso derretido, servido con arroz y papas fritas. $20.000.'],
   ['lasana','Lasaña a la boloñesa','Carne molida, jamón y quesos entre capas de pasta, con pomodoro, bechamel y parmesano gratinado.'],
   ['risoto','Risoto de camarones','Cremoso, terminado con ralladura de limón siciliano y aceite de hierbas.'],
   ['brisa','Ensalada Brisa del Mar','Hojas frescas, camarones a la parrilla, naranja, parmesano y almendras tostadas.']]},
@@ -511,7 +666,7 @@ function pintarParrilla(){
   [...zonas.children].forEach((z,i)=>z.classList.toggle('si',sel.includes(i)));
   $('#tabla').classList.toggle('listo',sel.length===2);
   pedido.textContent=sel.length===2?`Tu parrilla: ${frase()}, con arroz, farofa y vinagreta.`:sel.length===1?`Va ${CORTES[sel[0]][1]}. Elige una más.`:'';
-  copiar.hidden=sel.length!==2;copiar.textContent='Copiar mi elección';
+  $('#elegida').hidden=sel.length!==2;copiar.textContent='Copiar mi elección';$('#sumar').textContent='Agregar al pedido de prueba';
 }
 const alternar=i=>{sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel.slice(-1),i];pintarParrilla()};
 [...cortes.children].forEach((b,i)=>b.addEventListener('click',()=>alternar(i)));
@@ -524,11 +679,11 @@ pintarParrilla();
 
 /* ---------- Horario en hora de Santiago ---------- */
 {
-  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Santiago',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Santiago',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h=+p.hour,e=$('#estado');
   const abierto=d!==1&&h>=12&&h<21;
   e.classList.toggle('cerrado',!abierto);
-  e.textContent=abierto?'Abierto ahora, hasta las 21:00':d!==1&&h<12?'Cerrado ahora. Abrimos hoy a las 12:00':d===0?'Cerrado ahora. Abrimos el martes a las 12:00':'Cerrado ahora. Abrimos mañana a las 12:00';
+  e.textContent=abierto?(h<20||(h===20&&+p.minute<30)?'Abierto ahora, hasta las 21:00':'Abierto hasta las 21:00. La cocina ya cerró'):d!==1&&h<12?'Cerrado ahora. Abrimos hoy a las 12:00':d===0?'Cerrado ahora. Abrimos el martes a las 12:00':'Cerrado ahora. Abrimos mañana a las 12:00';
   e.append('. En feriados, confirma por Instagram.');
 }
 
@@ -540,6 +695,131 @@ const cerrar=()=>{cab.classList.remove('abierta');ab.setAttribute('aria-expanded
 ab.addEventListener('click',()=>{const o=cab.classList.toggle('abierta');ab.setAttribute('aria-expanded',o);ab.textContent=o?'Cerrar':'Menú'});
 $('#enlaces').addEventListener('click',e=>{if(e.target.closest('a'))cerrar()});
 addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+/* ---------- Pedido de prueba (no envía nada) ---------- */
+{
+const MENU=[
+ ['Entradas',[['Papas fritas',5800,'250 g, con parmesano y ciboulette.'],['Coxinha de la casa',8800,'Pollo con queso crema, sin masa. 4 unidades.','coxinha'],['Coxinha de pollo',7100,'La tradicional, con masa de papas y kétchup. 8 unidades.'],['Croqueta de carne mechada',11000,'Masa de mandioca y salsa barbacoa. 4 unidades.','mechada']]],
+ ['Platos de fondo',[['Clásico brasileño',19990,'Arroz, porotos, papas fritas y filete a la parrilla.','c-clasico.webp'],['Strogonoff de pollo',14990,'Con champiñones, arroz blanco y papas hilo.','strogonoff'],['Strogonoff de carne',18990,'Filete con champiñones, arroz blanco y papas hilo.','strogonoff'],['Filete a la parmegiana',20000,'Con salsa de tomate, queso gratinado, arroz y papas fritas.','parmegiana'],['Pollo a la milanesa',12500,'Con arroz, ensalada y una lata de guaraná.'],['Parrilla de longaniza',12500,'Con arroz, farofa, pebre brasileño y guaraná.']]],
+ ['Parrilla',[['Parrilla de la casa',17990,'Dos brochetas, arroz, farofa y vinagreta.','parrilla'],['Brocheta de punta de ganso',6500,'La picanha, a la parrilla.'],['Brocheta de vacuno',6500,'Carne de vacuno.'],['Brocheta de pollo con tocino',6500,'Pollo envuelto en tocino.'],['Brocheta de pollo',5500,'Pollo a la parrilla.'],['Brocheta de alitas',3000,'Alitas de pollo.'],['Brocheta de corazón de pollo',3000,'Como en los asados de Brasil.']]],
+ ['Agregados y ensaladas',[['Porotos',4500,'Porción de 250 g.'],['Yuca frita',5000,'Porción de 220 g.'],['Arroz blanco',4500,'Porción de 200 g.'],['Ensalada de la casa',6300,'Ingredientes del día y salsa.']]],
+ ['Postres',[['Leche asada de la casa',5100,'Con praliné de nueces y maní.'],['Açaí',7500,'Vaso de 400 cc con toppings.','bowl'],['Doble açaí con pitaya',12000,'Dos vasos de 400 cc con los mismos toppings.','acai']]],
+ ['Bebestibles',[['Jugo de maracuyá',4500,'Natural, 400 ml.'],['Jugo de mango',4500,'Natural, 400 ml.'],['Jugo de frutilla',4500,'Natural, 400 ml.'],['Jugo de frutos rojos',4500,'Natural, 400 ml.'],['Coca-Cola',3000,'Lata de 350 ml.'],['Coca-Cola Zero',3000,'Sin azúcar.'],['Fanta',3000,'Naranja.'],['Agua con gas',2000,'Mineral.'],['Agua sin gas',2000,'Mineral.']]]
+];
+const PRECIOS=Object.fromEntries(MENU.flatMap(c=>c[1].map(x=>[x[0],x[1]])));
+const plata=n=>'$'+n.toLocaleString('es-CL',{useGrouping:'always'});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const leer=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d}catch{return d}};
+const guardar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let carro=leer('lcb-carro',[]).filter(l=>l&&PRECIOS[String(l[0]).split(' (')[0]]&&l[1]>0),ordenes=leer('lcb-ordenes',[]),cat=0,activa=null,reloj=0;
+
+const chips=$('#chips'),productos=$('#productos'),datos=$('#datos'),flotante=$('#flotante');
+const precio=id=>PRECIOS[id.split(' (')[0]];
+const cuantos=id=>(carro.find(l=>l[0]===id)||[0,0])[1];
+const total=()=>carro.reduce((t,l)=>t+precio(l[0])*l[1],0);
+const contador=(id,n)=>`<span class="cant"><button type="button" data-id="${esc(id)}" data-d="-1" aria-label="Quitar uno de ${esc(id)}">−</button><output>${n}</output><button type="button" data-id="${esc(id)}" data-d="1" aria-label="Agregar uno de ${esc(id)}">+</button></span>`;
+
+function lista(){
+  [...chips.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cat));
+  productos.innerHTML=MENU[cat][1].map(([n,v,d,f])=>`<li>${f?`<img class="foto" src="img/${f.includes('.')?f:f+'.jpg'}" alt="" loading="lazy">`:'<span class="foto cubo" aria-hidden="true"></span>'}<div><b>${n}</b><p>${d}</p></div><div class="compra"><span>${plata(v)}</span>${cuantos(n)?contador(n,cuantos(n)):`<button type="button" class="mas" data-id="${esc(n)}" data-d="1" aria-label="Agregar ${esc(n)}">Agregar</button>`}</div></li>`).join('');
+}
+function bolsa(){
+  $('#lineas').innerHTML=carro.map(([id,n])=>`<li><div><b>${esc(id)}</b><span>${plata(precio(id)*n)}</span></div>${contador(id,n)}</li>`).join('');
+  $('#vacio').hidden=carro.length>0;$('#resumen').hidden=!carro.length;
+  $('#total').textContent=$('#total2').textContent=plata(total());
+  const n=carro.reduce((t,l)=>t+l[1],0);
+  flotante.textContent=`Ver mi pedido (${n}): ${plata(total())}`;
+  flotar();
+}
+function cambiar(id,d){
+  const l=carro.find(x=>x[0]===id);
+  if(l)l[1]=Math.min(20,l[1]+d);else if(d>0)carro.push([id,1]);
+  carro=carro.filter(x=>x[1]>0);guardar('lcb-carro',carro);
+  if(!carro.length&&!datos.hidden)paso('carro');
+  lista();bolsa();
+}
+function paso(p){for(const k of ['carro','datos','seguimiento'])$('#'+k).hidden=k!==p;$('#bolsa').scrollTop=0;flotar()}
+/* el botón flotante aparece solo mientras se elige */
+let enLista=false;
+const flotar=()=>flotante.classList.toggle('visible',enLista&&carro.length>0&&$('#seguimiento').hidden);
+const vistos=new Set();
+const ojo=new IntersectionObserver(es=>{es.forEach(e=>vistos[e.isIntersecting?'add':'delete'](e.target));enLista=vistos.has(productos)&&!vistos.has($('#bolsa'));flotar()},{threshold:0});
+ojo.observe(productos);ojo.observe($('#bolsa'));
+
+chips.innerHTML=MENU.map(c=>`<button type="button">${c[0]}</button>`).join('');
+[...chips.children].forEach((b,i)=>b.addEventListener('click',()=>{cat=i;lista()}));
+for(const caja of [productos,$('#lineas')])caja.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]');if(!b)return;
+  const {id,d}=b.dataset;cambiar(id,+d);
+  const q=`button[data-id="${CSS.escape(id)}"]`;(caja.querySelector(`${q}[data-d="${d}"]`)||caja.querySelector(q))?.focus({preventScroll:true});
+});
+$('#sumar').addEventListener('click',()=>{
+  cambiar(`Parrilla de la casa (${frase()})`,1);
+  if(!$('#seguimiento').hidden){clearInterval(reloj);activa=null}
+  paso('carro');$('#sumar').textContent='Agregada a tu pedido';
+});
+$('#seguir').addEventListener('click',()=>{paso('datos');datos.elements.nombre.focus({preventScroll:true});if(innerWidth<=860)$('#bolsa').scrollIntoView()});
+$('#volver').addEventListener('click',()=>paso('carro'));
+const conDireccion=()=>{const d=datos.elements.tipo.value==='Delivery';$('#campo-dir').hidden=!d;datos.elements.dir.required=d};
+datos.addEventListener('change',conDireccion);
+$('#ejemplo').addEventListener('click',()=>{const f=datos.elements;f.nombre.value='Cliente de prueba';f.tel.value='+56 9 0000 0000';f.dir.value='Calle de Prueba 123, Recoleta';f.notas.value='Sin cebolla, por favor'});
+
+const ESTADOS=o=>o.tipo==='Delivery'?['Pedido recibido','En la cocina','En camino','Entregado']:['Pedido recibido','En la cocina','Listo para retirar','Retirado'];
+function seguimiento(){
+  const o=ordenes.find(x=>x.num===activa);if(!o)return;
+  $('#num').textContent=`Pedido de prueba ${o.num}`;
+  $('#detalle-pedido').textContent=`${o.nombre}, ${o.tipo==='Delivery'?'a domicilio en '+o.dir:'retiro en Pío Nono 262'}. ${plata(o.total)}, ${o.pago==='Webpay Plus'?'pago con Webpay simulado':o.pago.toLowerCase()}.`;
+  $('#pasos').innerHTML=ESTADOS(o).map((t,i)=>`<li class="${i<=o.estado?'hecho':''}">${t}</li>`).join('');
+}
+function avanzar(num){
+  const o=ordenes.find(x=>x.num===num);if(!o||o.estado>=3)return;
+  o.estado++;guardar('lcb-ordenes',ordenes);seguimiento();
+}
+datos.addEventListener('submit',e=>{
+  e.preventDefault();if(!carro.length)return;
+  const f=Object.fromEntries(new FormData(datos));
+  const num='P-'+String(Date.now()%10000).padStart(4,'0');
+  ordenes.unshift({num,...f,dir:f.tipo==='Delivery'?f.dir:'',items:carro.map(l=>`${l[1]} × ${l[0]}`),total:total(),estado:0,hora:new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})});
+  ordenes=ordenes.slice(0,12);guardar('lcb-ordenes',ordenes);
+  activa=num;carro=[];guardar('lcb-carro',carro);datos.reset();conDireccion();
+  lista();bolsa();paso('seguimiento');seguimiento();$('#num').focus({preventScroll:true});$('#bolsa').scrollIntoView({block:'nearest'});
+  clearInterval(reloj);reloj=setInterval(()=>{avanzar(num);const o=ordenes.find(x=>x.num===num);if(!o||o.estado>=3)clearInterval(reloj)},4500);
+});
+$('#nuevo').addEventListener('click',()=>{clearInterval(reloj);activa=null;paso('carro')});
+
+const panel=$('#panel');
+function pintarPanel(){
+  $('#ordenes').innerHTML=ordenes.length?ordenes.map(o=>`<li><strong>${esc(o.num)}, ${esc(o.hora)}: ${esc(ESTADOS(o)[o.estado]||'')}</strong><span>${esc((o.items||[]).join(', '))}. Total ${plata(+o.total||0)}.</span><span>${esc(o.nombre)}, ${esc(o.tel)}${o.dir?', '+esc(o.dir):', retira en el local'}. ${esc(o.pago)}.</span>${o.notas?`<span>Indicaciones: ${esc(o.notas)}</span>`:''}${o.estado<3?`<button type="button" class="boton" data-num="${esc(o.num)}">Pasar a: ${ESTADOS(o)[o.estado+1]}</button>`:''}</li>`).join(''):'<li>Todavía no hay pedidos de prueba. Haz uno en la sección Pedir.</li>';
+}
+$('#abrir-panel').addEventListener('click',()=>{clearInterval(reloj);pintarPanel();panel.showModal()});
+$('#cerrar-panel').addEventListener('click',()=>panel.close());
+$('#borrar-panel').addEventListener('click',()=>{ordenes=[];activa=null;clearInterval(reloj);guardar('lcb-ordenes',ordenes);paso('carro');pintarPanel()});
+$('#ordenes').addEventListener('click',e=>{const b=e.target.closest('button[data-num]');if(b){avanzar(b.dataset.num);pintarPanel()}});
+lista();bolsa();
+}
+
+/* ---------- Reservas y consultas ---------- */
+{
+const f=$('#consulta'),c=f.elements;
+const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date());c.fecha.min=hoy;
+const esLunes=()=>c.fecha.value&&new Date(c.fecha.value+'T12:00').getDay()===1;
+c.fecha.addEventListener('change',()=>{$('#lunes').hidden=!esLunes()});
+const texto=()=>{
+  const d=c.fecha.value.split('-').reverse().join('/');
+  return[`Hola, soy ${c.nombre.value.trim()}.`,`Motivo: ${c.motivo.value.toLowerCase()}.`,d&&`Fecha: ${d}.`,c.personas.value&&`Personas: ${c.personas.value}.`,c.mensaje.value.trim()].filter(Boolean).join(' ');
+};
+const valido=()=>{if(esLunes()){$('#lunes').hidden=false;c.fecha.focus();return false}return f.reportValidity()};
+f.addEventListener('submit',e=>{e.preventDefault();if(valido())open('https://wa.me/56958264404?text='+encodeURIComponent(texto()),'_blank','noopener')});
+const b=$('#copiar-consulta');
+b.addEventListener('click',async()=>{if(!valido())return;try{await navigator.clipboard.writeText(texto());b.textContent='Copiado. Pégalo en Instagram'}catch{b.textContent='No se pudo copiar'}});
+f.addEventListener('input',()=>{b.textContent='Copiar para Instagram'});
+}
+
+/* El mapa incrustado solo en el dominio publicado */
+if(/(github\.io|\.cl)$/.test(location.hostname)){
+  const m=document.createElement('iframe');m.className='mapa';m.loading='lazy';m.title='Mapa de La Casa Brasil';
+  m.src='https://www.google.com/maps?q=La+Casa+Brasil,+P%C3%ADo+Nono+262,+Recoleta&hl=es&output=embed';
+  $('#mapa').append(m);
+}
 }
 </script>
 </body>
